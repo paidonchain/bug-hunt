@@ -1,0 +1,13 @@
+{
+  "id": 8,
+  "title": "Initialize Me Again",
+  "difficulty": "easy",
+  "file": "src/Pool.sol",
+  "fixed": "src/PoolFixed.sol",
+  "answer_lines": [
+    11
+  ],
+  "bug_class": "broken initializer",
+  "hint": "Does initialize() really remember that it ran?",
+  "explanation": "`initialized == true;` is a comparison whose result is thrown away, not an assignment. The flag never becomes true, so anyone can call initialize() again, make themselves owner and sweep the pool. It must be `initialized = true;`."
+}

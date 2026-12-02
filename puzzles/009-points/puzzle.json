@@ -1,0 +1,14 @@
+{
+  "id": 9,
+  "title": "Money Printer",
+  "difficulty": "medium",
+  "file": "src/Points.sol",
+  "fixed": "src/PointsFixed.sol",
+  "answer_lines": [
+    14,
+    17
+  ],
+  "bug_class": "stale cached balance (self-transfer)",
+  "hint": "What happens when someone moves points to themselves?",
+  "explanation": "Both balances are read into local variables first. If to == msg.sender, the second write uses the stale toBalance and overwrites the first, so a self-move ADDS amount instead of leaving the balance unchanged. Moving your whole balance to yourself doubles it; repeat to drain the contract. Re-read storage after the first write (or forbid self-transfers)."
+}

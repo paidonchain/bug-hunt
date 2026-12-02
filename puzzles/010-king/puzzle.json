@@ -1,0 +1,24 @@
+{
+  "id": 10,
+  "title": "The Eternal King",
+  "difficulty": "medium",
+  "file": "src/King.sol",
+  "fixed": "src/KingFixed.sol",
+  "answer_lines": [
+    17,
+    18
+  ],
+  "bug_class": "denial of service via failing refund",
+  "hint": "What if the previous king is a contract that refuses to accept ETH?",
+  "explanation": "Every new claim must successfully refund the previous king, otherwise the whole call reverts. A king contract whose receive() always reverts makes every future claim fail, so it stays king forever. Don't let one recipient block everyone: cap the gas of the push, record failed refunds, and let them be withdrawn later (pull payments). Pull-only refunds are simpler still.",
+  "fix_additions": [
+    {
+      "after_line": 8,
+      "reason": "state for failed refunds (pull payments)"
+    },
+    {
+      "after_line": 20,
+      "reason": "withdrawRefund(): lets kings whose refund failed pull it later"
+    }
+  ]
+}

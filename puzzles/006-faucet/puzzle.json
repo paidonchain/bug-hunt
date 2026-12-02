@@ -1,0 +1,14 @@
+{
+  "id": 6,
+  "title": "Copy-Paste Signature",
+  "difficulty": "medium",
+  "file": "src/Faucet.sol",
+  "fixed": "src/FaucetFixed.sol",
+  "answer_lines": [
+    14,
+    15
+  ],
+  "bug_class": "signature replay (missing domain separation)",
+  "hint": "What exactly does the signer commit to?",
+  "explanation": "The signed message contains only the user and the amount, not which contract (or chain) it is for. Every faucet deployed with the same signer accepts the same signature, so a user can claim once per deployment. Bind signatures to this contract and chain by including address(this) and block.chainid in the signed data; EIP-712's domain separator is the standard way to do this."
+}

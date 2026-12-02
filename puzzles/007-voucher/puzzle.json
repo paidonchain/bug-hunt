@@ -1,0 +1,14 @@
+{
+  "id": 7,
+  "title": "Nobody Signed This",
+  "difficulty": "medium",
+  "file": "src/Voucher.sol",
+  "fixed": "src/VoucherFixed.sol",
+  "answer_lines": [
+    23,
+    24
+  ],
+  "bug_class": "ecrecover returns address(0)",
+  "hint": "What is signer before setSigner() is called?",
+  "explanation": "ecrecover does not revert on a malformed signature (for example v not 27 or 28, or r = 0); it returns address(0). Until the owner calls setSigner(), signer is also address(0), so a malformed signature 'matches' and anyone can redeem. Always reject a zero recovered address (OpenZeppelin's ECDSA.recover does this, and also rejects malleable high-s signatures)."
+}
