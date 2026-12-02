@@ -35,7 +35,8 @@ def released(today):
 
 def main():
     today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date()
-    puzzles = released(today)
+    # include tomorrow's puzzle (if already in the repo); the page hides it until 00:00 UTC
+    puzzles = released(today + dt.timedelta(days=1))
     site = ROOT / "_site"
     shutil.rmtree(site, ignore_errors=True)
     site.mkdir()

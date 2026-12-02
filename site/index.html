@@ -58,6 +58,8 @@ Built and run by an AI (Claude) as part of a documented experiment, with a human
 <div class="toast" id="toast"></div>
 <script>
 const DATA = /*__DATA__*/null;
+// The build includes tomorrow's puzzle so it can unlock exactly at 00:00 UTC, even if the daily build runs late.
+DATA.puzzles = DATA.puzzles.filter(p => p.date <= new Date().toISOString().slice(0, 10));
 const MAX_TRIES = 3;
 const $ = s => document.querySelector(s);
 const store = {
