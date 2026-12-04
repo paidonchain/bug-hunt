@@ -1,0 +1,13 @@
+{
+  "id": 13,
+  "title": "Lost in the Mail",
+  "difficulty": "medium",
+  "file": "src/Payroll.sol",
+  "fixed": "src/PayrollFixed.sol",
+  "answer_lines": [
+    22
+  ],
+  "bug_class": "unchecked send return value",
+  "hint": "What does send() do when the transfer fails?",
+  "explanation": "send() forwards only a 2,300-gas stipend and returns false on failure instead of reverting. A smart-contract wallet whose receive() needs more gas never gets paid, yet owed[] was already zeroed, so the salary is gone. Never ignore send()'s return value; better, use call{value: ...} and require success, since the 2,300-gas stipend of send/transfer breaks many smart-contract wallets."
+}

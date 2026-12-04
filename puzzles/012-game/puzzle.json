@@ -1,0 +1,21 @@
+{
+  "id": 12,
+  "title": "Seven Never Comes",
+  "difficulty": "hard",
+  "file": "src/SevenGame.sol",
+  "fixed": "src/SevenGameFixed.sol",
+  "answer_lines": [
+    12,
+    13,
+    14
+  ],
+  "bug_class": "relying on address(this).balance",
+  "hint": "Can a contract receive ETH without play() being called?",
+  "explanation": "The game trusts address(this).balance, but ETH can be forced into any contract without calling it: via SELFDESTRUCT from another contract (still transfers the balance after EIP-6780/Cancun, even though it no longer deletes code), by naming it as a block's fee recipient or a validator's withdrawal address, or by sending ETH to its address before it is deployed. After a griefer forces in 0.5 ETH the balance skips past exactly 7 ETH, every play reverts, nobody can ever win and the pot is stuck. Track deposits in your own state variable.",
+  "fix_additions": [
+    {
+      "after_line": 6,
+      "reason": "state variable that tracks deposits made through play()"
+    }
+  ]
+}
